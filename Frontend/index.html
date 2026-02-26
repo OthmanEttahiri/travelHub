@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/AccountManagement.css">
+    <link rel="stylesheet" href="css/comanyAdminDashboard.css">
+    <title>TravelHub - Flight & Bus Reservation</title>
+</head>
+<body class="light-mode">
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                </svg>
+                <span>TravelHub</span>
+            </div>
+            
+            <div class="header-buttons">
+                <button class="btn btn-secondary" onclick="openAuthModal()">Login</button>
+                <button class="btn btn-primary" onclick="openCompanyModal()">Register as Company</button>
+                <div class="theme-toggle" onclick="toggleTheme()">
+                    <svg id="theme-icon" class="icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Your Journey Starts Here</h1>
+                    <p class="hero-subtitle">Discover seamless travel experiences with TravelHub. Book flights and buses to destinations worldwide with confidence, comfort, and unbeatable prices.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-large" onclick="document.getElementById('flights').scrollIntoView({behavior: 'smooth'})">
+                            Explore Flights
+                        </button>
+                        <button class="btn btn-secondary btn-large" onclick="document.getElementById('buses').scrollIntoView({behavior: 'smooth'})">
+                            Browse Buses
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">50K+</div>
+                            <div class="stat-label">Happy Travelers</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">100+</div>
+                            <div class="stat-label">Destinations</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">Support</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&h=600&fit=crop" alt="Travel">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About TravelHub</h2>
+            <div class="about-content">
+                <div class="about-card">
+                    <div class="about-icon">🎯</div>
+                    <h3 class="about-card-title">Our Mission</h3>
+                    <p class="about-card-text">To revolutionize travel by making it accessible, affordable, and stress-free for everyone. We connect travelers with trusted partners worldwide.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">⭐</div>
+                    <h3 class="about-card-title">Why Choose Us</h3>
+                    <p class="about-card-text">Best prices guaranteed, instant booking confirmation, 24/7 customer support, and partnerships with top-rated airlines and bus companies.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">🌟</div>
+                    <h3 class="about-card-title">Our Values</h3>
+                    <p class="about-card-text">Transparency, reliability, and customer satisfaction drive everything we do. Your trust is our most valuable asset.</p>
+                </div>
+            </div>
+            <div class="about-features">
+                <div class="feature-item">
+                    <svg class="feature-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M9 11.75c-.69 0-1.25.56-1.25 1.25s.56 1.25 1.25 1.25 1.25-.56 1.25-1.25-.56-1.25-1.25-1.25zm6 0c-.69 0-1.25.56-1.25 1.25s.56 1.25 1.25 1.25 1.25-.56 1.25-1.25-.56-1.25-1.25-1.25zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8 0-.29.02-.58.05-.86 2.36-1.05 4.23-2.98 5.21-5.37C11.07 8.33 14.05 10 17.42 10c.78 0 1.53-.09 2.25-.26.21.71.33 1.47.33 2.26 0 4.41-3.59 8-8 8z"/>
+                    </svg>
+                    <div class="feature-text">
+                        <h4>Secure Payments</h4>
+                        <p>SSL encrypted transactions</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <svg class="feature-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    <div class="feature-text">
+                        <h4>Verified Partners</h4>
+                        <p>Only trusted companies</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <svg class="feature-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                    </svg>
+                    <div class="feature-text">
+                        <h4>Instant Confirmation</h4>
+                        <p>Book in seconds</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <svg class="feature-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/>
+                    </svg>
+                    <div class="feature-text">
+                        <h4>24/7 Support</h4>
+                        <p>Always here to help</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="flights">
+        <div class="container">
+            <h2 class="section-title">
+                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                </svg>
+                Flight Offers
+            </h2>
+
+            <div class="filter-panel" id="flight-filter">
+                <div class="filter-row">
+                    <div class="filter-item">
+                        <label class="filter-label">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/>
+                            </svg>
+                            Companies
+                        </label>
+                        <div class="multi-select">
+                            <button class="select-trigger" onclick="toggleFlightCompanies(event)">
+                                <span id="flight-company-text">All Companies</span>
+                                <span>▼</span>
+                            </button>
+                            <div id="flight-company-dropdown" class="select-dropdown">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-item">
+                        <label class="filter-label">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                            Departure
+                        </label>
+                        <select id="flight-departure" class="filter-select" onchange="filterFlights()">
+                            <option value="">All Departures</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-item">
+                        <label class="filter-label">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                            Arrival
+                        </label>
+                        <select id="flight-arrival" class="filter-select" onchange="filterFlights()">
+                            <option value="">All Arrivals</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-item">
+                        <label class="filter-label">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/>
+                            </svg>
+                            Date
+                        </label>
+                        <input type="date" id="flight-date" class="filter-select" onchange="filterFlights()">
+                    </div>
+
+                    <button class="clear-filters" id="clear-flight-filters" onclick="clearFlightFilters()" style="display: none;">
+                        ✕ Clear All
+                    </button>
+                </div>
+
+                <div id="flight-active-filters" class="active-filters hidden"></div>
+            </div>
+
+            <div id="flights-grid" class="cards-grid"></div>
+        </div>
+    </section>
+
+    <section id="buses">
+        <div class="container">
+            <h2 class="section-title">
+                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"/>
+                </svg>
+                Bus Offers
+            </h2>
+
+            <div class="filter-panel" id="bus-filter">
+                <div class="filter-row">
+                    <div class="filter-item">
+                        <label class="filter-label">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/>
+                            </svg>
+                            Companies
+                        </label>
+                        <div class="multi-select">
+                            <button class="select-trigger" onclick="toggleBusCompanies(event)">
+                                <span id="bus-company-text">All Companies</span>
+                                <span>▼</span>
+                            </button>
+                            <div id="bus-company-dropdown" class="select-dropdown">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-item">
+                        <label class="filter-label">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                            Departure
+                        </label>
+                        <select id="bus-departure" class="filter-select" onchange="filterBuses()">
+                            <option value="">All Departures</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-item">
+                        <label class="filter-label">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                            Arrival
+                        </label>
+                        <select id="bus-arrival" class="filter-select" onchange="filterBuses()">
+                            <option value="">All Arrivals</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-item">
+                        <label class="filter-label">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/>
+                            </svg>
+                            Date
+                        </label>
+                        <input type="date" id="bus-date" class="filter-select" onchange="filterBuses()">
+                    </div>
+
+                    <button class="clear-filters" id="clear-bus-filters" onclick="clearBusFilters()" style="display: none;">
+                        ✕ Clear All
+                    </button>
+                </div>
+
+                <div id="bus-active-filters" class="active-filters hidden"></div>
+            </div>
+
+            <div id="buses-grid" class="cards-grid"></div>
+        </div>
+    </section>
+
+    <section id="partners">
+        <div class="container">
+            <h2 class="section-title">Our Partners</h2>
+            <div class="partners-grid">
+                <div class="partner-card">
+                    <div class="partner-logo">✈️</div>
+                    <div class="partner-name">SkyWings</div>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-logo">🛫</div>
+                    <div class="partner-name">AirGlobal</div>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-logo">🚌</div>
+                    <div class="partner-name">ComfortBus</div>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-logo">🚍</div>
+                    <div class="partner-name">ExpressTravel</div>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-logo">🌍</div>
+                    <div class="partner-name">TravelPro</div>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-logo">🗺️</div>
+                    <div class="partner-name">RouteMax</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="logo" style="color: #60a5fa; margin-bottom: 1rem;">
+                    <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                    </svg>
+                    <span>TravelHub</span>
+                </div>
+                <p style="color: #9ca3af; font-size: 0.9rem;">Your trusted partner for flight and bus reservations worldwide.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#flights">Flight Offers</a></li>
+                    <li><a href="#buses">Bus Offers</a></li>
+                    <li><a href="#partners">Partners</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li>Email: info@travelhub.com</li>
+                    <li>Phone: +33 768578843</li>
+                    <li>Address: 18 Rue Victor Grignard Cherbourg</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 TravelHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="auth-modal" class="modal">
+        <div class="modal-content auth-modal">
+            <button class="modal-close" onclick="closeAuthModal()">&times;</button>
+            
+            <div id="login-form" class="auth-form active">
+                <h2 class="modal-title">Welcome Back</h2>
+                <p class="modal-subtitle">Login to your account</p>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                        Email
+                    </label>
+                    <input type="email" class="form-input" id="login-email" placeholder="your@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                        </svg>
+                        Password
+                    </label>
+                    <input type="password" class="form-input" id="login-password" placeholder="••••••••" required>
+                </div>
+                
+                <button class="btn btn-primary btn-auth" onclick="handleLogin()">Login</button>
+                
+                <div class="auth-divider">
+                    <span>Don't have an account?</span>
+                </div>
+                
+                <button class="btn btn-link" onclick="switchToRegister()">Create an account</button>
+            </div>
+            
+            <div id="register-form" class="auth-form">
+                <h2 class="modal-title">Create Account</h2>
+                <p class="modal-subtitle">Join TravelHub today</p>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                        Email
+                    </label>
+                    <input type="email" class="form-input" id="register-email" placeholder="your@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                        </svg>
+                        Password
+                    </label>
+                    <input type="password" class="form-input" id="register-password" placeholder="••••••••" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                        </svg>
+                        Confirm Password
+                    </label>
+                    <input type="password" class="form-input" id="register-confirm-password" placeholder="••••••••" required>
+                </div>
+                
+                <button class="btn btn-primary btn-auth" onclick="handleUserRegister()">Create Account</button>
+                
+                <div class="auth-divider">
+                    <span>Already have an account?</span>
+                </div>
+                
+                <button class="btn btn-link" onclick="switchToLogin()">Login instead</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="company-modal" class="modal">
+        <div class="modal-content auth-modal">
+            <button class="modal-close" onclick="closeCompanyModal()">&times;</button>
+            
+            <div class="auth-form active">
+                <h2 class="modal-title">Register Your Company</h2>
+                <p class="modal-subtitle">Join our network of trusted partners</p>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/>
+                        </svg>
+                        Company Name
+                    </label>
+                    <input type="text" class="form-input" id="company-name" placeholder="Your Company Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/>
+                        </svg>
+                        Company Type
+                    </label>
+                    <select class="form-input" id="company-type" required>
+                        <option value="" disabled selected>Select your Company Type</option>
+                        <option value="flight">Flight Company</option>
+                        <option value="bus">Bus Company</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                        Admin Email
+                    </label>
+                    <input type="email" class="form-input" id="company-email" placeholder="admin@company.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                        </svg>
+                        Password
+                    </label>
+                    <input type="password" class="form-input" id="company-password" placeholder="••••••••" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                        </svg>
+                        Confirm Password
+                    </label>
+                    <input type="password" class="form-input" id="company-confirm-password" placeholder="••••••••" required>
+                </div>
+                
+                <button class="btn btn-primary btn-auth" onclick="handleCompanyRegister()">Register Company</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="reservation-modal" class="modal">
+        <div class="modal-content reservation-modal">
+            <button class="modal-close" onclick="closeReservationModal()">&times;</button>
+            
+            <div class="reservation-content">
+                <div class="reservation-header">
+                    <h2 class="modal-title" id="reservation-title"></h2>
+                    <p class="modal-subtitle" id="reservation-company"></p>
+                    <div class="reservation-details">
+                        <div class="detail-item">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                            </svg>
+                            <span id="reservation-date"></span>
+                        </div>
+                        <div class="detail-item">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                            <span id="reservation-price"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reservation-section">
+                    <label class="section-label">
+                        <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                        </svg>
+                        Number of Seats
+                    </label>
+                    <div class="seats-selector">
+                        <button class="seat-btn" onclick="decrementSeats()">-</button>
+                        <input type="number" id="seats-count" class="seats-input" value="1" min="1" max="10" readonly>
+                        <button class="seat-btn" onclick="incrementSeats()">+</button>
+                    </div>
+                </div>
+
+                <div class="reservation-section">
+                    <label class="section-label">
+                        <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17 6h-2V3c0-.55-.45-1-1-1h-4c-.55 0-1 .45-1 1v3H7c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2 0 .55.45 1 1 1s1-.45 1-1h6c0 .55.45 1 1 1s1-.45 1-1c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM9.5 18H8V9h1.5v9zm3.25 0h-1.5V9h1.5v9zm.75-12h-3V3.5h3V6zM16 18h-1.5V9H16v9z"/>
+                        </svg>
+                        Luggage Options
+                    </label>
+                    <div class="options-grid">
+                        <label class="option-card">
+                            <input type="radio" name="luggage" value="free" checked onchange="updateTotal()">
+                            <div class="option-content">
+                                <div class="option-image">🎒</div>
+                                <h4 class="option-title">Backpack Only</h4>
+                                <p class="option-description">Personal item</p>
+                                <p class="option-price">Free</p>
+                            </div>
+                        </label>
+                        
+                        <label class="option-card">
+                            <input type="radio" name="luggage" value="10kg" onchange="updateTotal()">
+                            <div class="option-content">
+                                <div class="option-image">💼</div>
+                                <h4 class="option-title">10 KG Luggage</h4>
+                                <p class="option-description">Carry-on bag</p>
+                                <p class="option-price">+€25</p>
+                            </div>
+                        </label>
+                        
+                        <label class="option-card">
+                            <input type="radio" name="luggage" value="20kg" onchange="updateTotal()">
+                            <div class="option-content">
+                                <div class="option-image">🧳</div>
+                                <h4 class="option-title">20 KG Luggage</h4>
+                                <p class="option-description">Checked bag</p>
+                                <p class="option-price">+€50</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="reservation-section">
+                    <label class="section-label">
+                        <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/>
+                        </svg>
+                        Meal Options
+                    </label>
+                    <div class="meal-options">
+                        <label class="meal-card">
+                            <input type="radio" name="meal" value="none" checked onchange="updateTotal()">
+                            <div class="meal-content">
+                                <div class="meal-icon">🚫</div>
+                                <h4 class="meal-title">No Meal</h4>
+                                <p class="meal-price">Free</p>
+                            </div>
+                        </label>
+                        
+                        <label class="meal-card">
+                            <input type="radio" name="meal" value="snack" onchange="updateTotal()">
+                            <div class="meal-content">
+                                <div class="meal-icon">🥪</div>
+                                <h4 class="meal-title">Snack Box</h4>
+                                <p class="meal-price">+€5</p>
+                            </div>
+                        </label>
+                        
+                        <label class="meal-card">
+                            <input type="radio" name="meal" value="light" onchange="updateTotal()">
+                            <div class="meal-content">
+                                <div class="meal-icon">🥗</div>
+                                <h4 class="meal-title">Light Meal</h4>
+                                <p class="meal-price">+€10</p>
+                            </div>
+                        </label>
+                        
+                        <label class="meal-card">
+                            <input type="radio" name="meal" value="standard" onchange="updateTotal()">
+                            <div class="meal-content">
+                                <div class="meal-icon">🍽️</div>
+                                <h4 class="meal-title">Standard Meal</h4>
+                                <p class="meal-price">+€15</p>
+                            </div>
+                        </label>
+                        
+                        <label class="meal-card">
+                            <input type="radio" name="meal" value="premium" onchange="updateTotal()">
+                            <div class="meal-content">
+                                <div class="meal-icon">🍷</div>
+                                <h4 class="meal-title">Premium Meal</h4>
+                                <p class="meal-price">+€20</p>
+                            </div>
+                        </label>
+                        
+                        <label class="meal-card">
+                            <input type="radio" name="meal" value="deluxe" onchange="updateTotal()">
+                            <div class="meal-content">
+                                <div class="meal-icon">👨‍🍳</div>
+                                <h4 class="meal-title">Deluxe Meal</h4>
+                                <p class="meal-price">+€25</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="reservation-footer">
+                    <div class="total-section">
+                        <span class="total-label">Total Price:</span>
+                        <span class="total-price" id="total-price">$599</span>
+                    </div>
+                    <button class="btn btn-primary btn-auth" onclick="confirmReservation()">
+                        Confirm Reservation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="account-modal" class="modal">
+        <div class="modal-content account-modal">
+            <button class="modal-close" onclick="closeAccountModal()">&times;</button>
+            
+            <div class="account-container">
+                <div class="account-header">
+                    <div class="account-avatar">
+                        <svg fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
+                    <h2 class="account-title">My Account</h2>
+                    <p class="account-subtitle" id="account-user-email"></p>
+                </div>
+
+                <div class="account-tabs">
+                    <button class="account-tab active" onclick="switchAccountTab('profile')">
+                        <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                        Profile
+                    </button>
+                    <button class="account-tab" onclick="switchAccountTab('security')">
+                        <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                        </svg>
+                        Security
+                    </button>
+                </div>
+
+                <div id="profile-tab" class="account-tab-content active">
+                    <div class="account-section">
+                        <h3 class="section-title">Account Information</h3>
+                        
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label class="info-label">Email Address</label>
+                                <div class="info-value" id="profile-email"></div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <label class="info-label">Account Type</label>
+                                <div class="info-value">
+                                    <span class="role-badge" id="profile-role"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item" id="profile-company-section" style="display: none;">
+                                <label class="info-label">Company</label>
+                                <div class="info-value" id="profile-company"></div>
+                            </div>
+                            
+                            <div class="info-item" id="profile-company-type-section" style="display: none;">
+                                <label class="info-label">Company Type</label>
+                                <div class="info-value">
+                                    <span class="company-type-badge" id="profile-company-type"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <label class="info-label">Member Since</label>
+                                <div class="info-value" id="profile-created-at"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="security-tab" class="account-tab-content">
+                    <div class="account-section">
+                        <h3 class="section-title">Change Password</h3>
+                        <p class="section-description">Update your password to keep your account secure</p>
+                        
+                        <form id="change-password-form" onsubmit="handleChangePassword(event)">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                                    </svg>
+                                    Current Password
+                                </label>
+                                <input type="password" class="form-input" id="current-password" placeholder="Enter current password" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                                    </svg>
+                                    New Password
+                                </label>
+                                <input type="password" class="form-input" id="new-password" placeholder="Enter new password" required>
+                                <small class="form-hint">Must be at least 6 characters</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                                    </svg>
+                                    Confirm New Password
+                                </label>
+                                <input type="password" class="form-input" id="confirm-new-password" placeholder="Confirm new password" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-auth">
+                                Update Password
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="account-section danger-zone">
+                        <h3 class="section-title danger-title">Danger Zone</h3>
+                        <div class="danger-content">
+                            <div class="danger-info">
+                                <h4>Delete Account</h4>
+                                <p>Once you delete your account, there is no going back. Please be certain.</p>
+                            </div>
+                            <button class="btn btn-danger" onclick="showDeleteAccountConfirmation()">
+                                Delete Account
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="delete-account-modal" class="modal">
+        <div class="modal-content confirm-modal">
+            <button class="modal-close" onclick="closeDeleteAccountModal()">&times;</button>
+            
+            <div class="confirm-content">
+                <div class="confirm-icon error">
+                    <svg fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                    </svg>
+                </div>
+                
+                <h2 class="confirm-title">Delete Account?</h2>
+                <p class="confirm-message">
+                    This action cannot be undone. This will permanently delete your account and remove all your data from our servers.
+                </p>
+                
+                <div class="form-group">
+                    <label class="form-label">Type "DELETE" to confirm</label>
+                    <input type="text" class="form-input" id="delete-confirmation-input" placeholder="DELETE">
+                </div>
+                
+                <div class="confirm-actions">
+                    <button class="btn btn-secondary" onclick="closeDeleteAccountModal()">Cancel</button>
+                    <button class="btn btn-danger" onclick="confirmDeleteAccount()">Delete Account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="company-action-btn" class="fab-container" style="display: none;">
+        <button class="fab-main" onclick="toggleCompanyMenu()">
+            <svg class="fab-icon" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
+            <svg class="fab-icon-close" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+            </svg>
+        </button>
+        
+        <div class="fab-menu">
+            <button class="fab-option" onclick="openAddMemberModal()">
+                <svg fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+                <span>Add Member</span>
+            </button>
+            
+            <button class="fab-option" onclick="openMembersListModal()">
+                <svg fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                </svg>
+                <span>Manage Members</span>
+            </button>
+            
+            <button class="fab-option" onclick="openCreateOfferModal()">
+                <svg fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                </svg>
+                <span>Create Offer</span>
+            </button>
+
+            <button class="fab-option" onclick="openOffersListModal()">
+                <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 10V7a2 2 0 0 0-2-2H6A2 2 0 0 0 4 7v3a2 2 0 0 1 0 4v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3a2 2 0 0 1 0-4Zm-2-3v1.17a3.98 3.98 0 0 0 0 7.66V17H6v-1.17a3.98 3.98 0 0 0 0-7.66V7h12Zm-9.2 3.1 7.2-1.8-.9 3 2.1 1.7-7.2 1.8.9-3-2.1-1.7Z"/>
+                </svg>
+                <span>Manage Offers</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="add-member-modal" class="modal">
+        <div class="modal-content auth-modal">
+            <button class="modal-close" onclick="closeAddMemberModal()">&times;</button>
+            
+            <div class="auth-form active">
+                <h2 class="modal-title">Add Team Member</h2>
+                <p class="modal-subtitle">Create a new account for your team member</p>
+                
+                <form id="add-member-form" onsubmit="handleAddMember(event)">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                            </svg>
+                            Email Address
+                        </label>
+                        <input type="email" class="form-input" id="member-email" placeholder="member@company.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                            </svg>
+                            Initial Password
+                        </label>
+                        <input type="password" class="form-input" id="member-password" placeholder="••••••••" required>
+                        <small class="form-hint">Member will be able to change this after first login</small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-auth">
+                        Add Member
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="members-list-modal" class="modal">
+        <div class="modal-content members-modal">
+            <button class="modal-close" onclick="closeMembersListModal()">&times;</button>
+            
+            <div class="members-container">
+                <div class="members-header">
+                    <h2 class="modal-title">Team Members</h2>
+                    <p class="modal-subtitle">Manage your company team members</p>
+                </div>
+                
+                <div class="members-search">
+                    <svg class="search-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                    <input type="text" class="search-input" id="members-search" placeholder="Search members..." onkeyup="filterMembers()">
+                </div>
+                
+                <div class="members-list" id="members-list">
+                    <div class="loading-state">
+                        <svg class="spinner" viewBox="0 0 50 50">
+                            <circle class="spinner-path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+                        </svg>
+                        <p>Loading members...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit-member-modal" class="modal">
+        <div class="modal-content auth-modal">
+            <button class="modal-close" onclick="closeEditMemberModal()">&times;</button>
+            
+            <div class="auth-form active">
+                <h2 class="modal-title">Edit Team Member</h2>
+                <p class="modal-subtitle">Update member information</p>
+                
+                <form id="edit-member-form" onsubmit="handleEditMember(event)">
+                    <input type="hidden" id="edit-member-id">
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                            </svg>
+                            Email Address
+                        </label>
+                        <input type="email" class="form-input" id="edit-member-email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                            </svg>
+                            Password
+                        </label>
+                        <input type="password" class="form-input" id="edit-member-password" placeholder="Leave empty to keep current password">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-auth">
+                        Update Member
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="create-offer-modal" class="modal">
+        <div class="modal-content offer-modal">
+            <button class="modal-close" onclick="closeCreateOfferModal()">&times;</button>
+            
+            <div class="offer-container">
+                <div class="offer-header">
+                    <h2 class="modal-title">Create New Offer</h2>
+                    <p class="modal-subtitle">Add a new travel offer for your customers</p>
+                </div>
+                
+                <form id="create-offer-form" onsubmit="handleCreateOffer(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                Departure City
+                            </label>
+                            <input type="text" class="form-input" id="offer-departure" placeholder="e.g., Paris" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                Arrival City
+                            </label>
+                            <input type="text" class="form-input" id="offer-arrival" placeholder="e.g., London" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"/>
+                            </svg>
+                            Description
+                        </label>
+                        <textarea class="form-input" id="offer-description" rows="3" placeholder="Describe your offer..." required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
+                                </svg>
+                                Price ($)
+                            </label>
+                            <input type="number" class="form-input" id="offer-price" placeholder="99.99" step="0.01" min="0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"/>
+                                </svg>
+                                Date
+                            </label>
+                            <input type="date" class="form-input" id="offer-date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                                </svg>
+                                Total Seats
+                            </label>
+                            <input type="number" class="form-input" id="offer-seats" placeholder="50" min="1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                                </svg>
+                                Image URL
+                            </label>
+                            <input type="file" class="form-input" id="offer-image" name="image" accept="image/*">
+
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-auth">
+                        Create Offer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div id="create-offer-modal" class="modal">
+        <div class="modal-content offer-modal">
+            <button class="modal-close" onclick="closeCreateOfferModal()">&times;</button>
+            
+            <div class="offer-container">
+                <div class="offer-header">
+                    <h2 class="modal-title">Create New Offer</h2>
+                    <p class="modal-subtitle">Add a new travel offer for your customers</p>
+                </div>
+                
+                <form id="create-offer-form" onsubmit="handleCreateOffer(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                Departure City
+                            </label>
+                            <input type="text" class="form-input" id="offer-departure" placeholder="e.g., Paris" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                Arrival City
+                            </label>
+                            <input type="text" class="form-input" id="offer-arrival" placeholder="e.g., London" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"/>
+                            </svg>
+                            Description
+                        </label>
+                        <textarea class="form-input" id="offer-description" rows="3" placeholder="Describe your offer..." required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
+                                </svg>
+                                Price ($)
+                            </label>
+                            <input type="number" class="form-input" id="offer-price" placeholder="99.99" step="0.01" min="0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"/>
+                                </svg>
+                                Date
+                            </label>
+                            <input type="date" class="form-input" id="offer-date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                                </svg>
+                                Total Seats
+                            </label>
+                            <input type="number" class="form-input" id="offer-seats" placeholder="50" min="1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                                </svg>
+                                Image URL
+                            </label>
+                            <input type="file" class="form-input" id="offer-image" name="image" accept="image/*">
+
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-auth">
+                        Create Offer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="offers-list-modal" class="modal">
+        <div class="modal-content members-modal">
+            <button class="modal-close" onclick="closeOffersListModal()">&times;</button>
+            
+            <div class="members-container">
+                <div class="members-header">
+                    <h2 class="modal-title">Manage Offers</h2>
+                    <p class="modal-subtitle">View and manage your company offers</p>
+                </div>
+                
+                <div class="members-search">
+                    <svg class="search-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                    <input type="text" class="search-input" id="offers-search" placeholder="Search offers..." onkeyup="filterOffers()">
+                </div>
+                
+                <div class="members-list" id="offers-list">
+                    <div class="loading-state">
+                        <svg class="spinner" viewBox="0 0 50 50">
+                            <circle class="spinner-path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+                        </svg>
+                        <p>Loading offers...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit-offer-modal" class="modal">
+        <div class="modal-content offer-modal">
+            <button class="modal-close" onclick="closeEditOfferModal()">&times;</button>
+            
+            <div class="offer-container">
+                <div class="offer-header">
+                    <h2 class="modal-title">Edit Offer</h2>
+                    <p class="modal-subtitle">Update offer information</p>
+                </div>
+                
+                <form id="edit-offer-form" onsubmit="handleEditOffer(event)">
+                    <input type="hidden" id="edit-offer-id">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                Departure City
+                            </label>
+                            <input type="text" class="form-input" id="edit-offer-departure" placeholder="e.g., Paris" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                Arrival City
+                            </label>
+                            <input type="text" class="form-input" id="edit-offer-arrival" placeholder="e.g., London" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"/>
+                            </svg>
+                            Description
+                        </label>
+                        <textarea class="form-input" id="edit-offer-description" rows="3" placeholder="Describe your offer..." required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
+                                </svg>
+                                Price ($)
+                            </label>
+                            <input type="number" class="form-input" id="edit-offer-price" placeholder="99.99" step="0.01" min="0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"/>
+                                </svg>
+                                Date
+                            </label>
+                            <input type="date" class="form-input" id="edit-offer-date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                                </svg>
+                                Total Seats
+                            </label>
+                            <input type="number" class="form-input" id="edit-offer-seats" placeholder="50" min="1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                                </svg>
+                                Change Image (optional)
+                            </label>
+                            <input type="file" class="form-input" id="edit-offer-image" name="image" accept="image/*">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-auth">
+                        Update Offer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Offer Confirmation Modal -->
+    <div id="delete-offer-modal" class="modal">
+        <div class="modal-content confirm-modal">
+            <button class="modal-close" onclick="closeDeleteOfferModal()">&times;</button>
+            
+            <div class="confirm-content">
+                <div class="confirm-icon error">
+                    <svg fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                    </svg>
+                </div>
+                
+                <h2 class="confirm-title">Delete Offer?</h2>
+                <p class="confirm-message">
+                    You are about to permanently delete the offer "<strong id="delete-offer-route"></strong>". This action cannot be undone and will remove all booking data associated with this offer.
+                </p>
+                
+                <div class="form-group">
+                    <label class="form-label">Type "DELETE" to confirm</label>
+                    <input type="text" class="form-input" id="delete-offer-confirmation-input" placeholder="DELETE">
+                </div>
+                
+                <div class="confirm-actions">
+                    <button class="btn btn-secondary" onclick="closeDeleteOfferModal()">Cancel</button>
+                    <button class="btn btn-danger" onclick="confirmDeleteOfferFinal()">Delete Offer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="js/script.js"></script>
+</body>
+</html>

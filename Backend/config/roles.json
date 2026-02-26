@@ -1,0 +1,75 @@
+{
+  "roles": [
+    {
+      "name": "admin",
+      "permissions": [
+        "user_read",
+        "user_write",
+        "user_delete",
+        "company_read",
+        "company_write",
+        "company_delete",
+        "offer_read",
+        "offer_write",
+        "offer_delete",
+        "offer_manage_all",
+        "reservation_read",
+        "reservation_write",
+        "reservation_delete",
+        "reservation_manage_all",
+        "member_read",
+        "member_write",
+        "member_delete",
+        "self_read",
+        "self_write",
+        "admin_dashboard_read"
+      ]
+    },
+    {
+      "name": "company_admin",
+      "permissions": [
+        "offer_read",
+        "offer_write",
+        "offer_delete",
+        "offer_manage_own",
+        "reservation_read",
+        "reservation_manage_company",
+        "member_read",
+        "member_write",
+        "member_delete",
+        "self_read",
+        "self_write"
+      ]
+    },
+    {
+      "name": "company_member",
+      "permissions": [
+        "offer_read",
+        "offer_write",
+        "offer_manage_own",
+        "reservation_read",
+        "reservation_manage_company",
+        "self_read",
+        "self_write"
+      ]
+    },
+    {
+      "name": "user",
+      "permissions": [
+        "offer_read",
+        "see_my_reservations",
+        "reservation_read",
+        "reservation_write",
+        "reservation_manage_own",
+        "self_read",
+        "self_write"
+      ]
+    },
+    {
+      "name": "guest",
+      "permissions": [
+        "offer_read"
+      ]
+    }
+  ]
+}
