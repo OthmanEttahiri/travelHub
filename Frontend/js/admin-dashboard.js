@@ -13,15 +13,16 @@ document.addEventListener('DOMContentLoaded', () => {
     loadOffers();
 });
 
+
 function checkAuth() {
     const token = localStorage.getItem('token');
     const user = JSON.parse(localStorage.getItem('user') || '{}');
 
     if (!token || user.role !== 'admin') {
-        showToast('Access denied. Admin privileges required.', 'error');
+        showError('No token provided. Authentication required.', 'Error');
         setTimeout(() => {
             window.location.href = '/';
-        }, 2000);
+        }, 3000);
         return;
     }
 

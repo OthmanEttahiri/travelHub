@@ -2,11 +2,16 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY Backend/package*.json ./
+
 RUN npm ci
 
-COPY . .
+COPY Backend ./Backend
+
+COPY Frontend ./Frontend
+
+WORKDIR /app/Backend
 
 EXPOSE 5000
 
-CMD ["npm", "run", "dev"]
+CMD ["node", "server.js"]

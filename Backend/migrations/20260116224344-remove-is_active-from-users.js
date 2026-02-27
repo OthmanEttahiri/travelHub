@@ -2,7 +2,6 @@
 
 module.exports = {
   async up(queryInterface, Sequelize) {
-    // Safe remove only if column exists
     const table = await queryInterface.describeTable('users');
 
     if (table.is_active) {

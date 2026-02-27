@@ -28,20 +28,6 @@ router.get(
   adminController.getCompanyDetails
 );
 
-router.delete(
-  '/companies/:id',
-  authenticate,
-  rbac.checkPermission('company_delete'),
-  adminController.deleteCompany
-);
-
-router.patch(
-  '/companies/:id/toggle-status',
-  authenticate,
-  rbac.checkPermission('company_write'),
-  adminController.toggleCompanyStatus
-);
-
 router.get(
   '/offers',
   authenticate,
@@ -49,11 +35,5 @@ router.get(
   adminController.getAllOffersAdmin
 );
 
-router.delete(
-  '/offers/:id',
-  authenticate,
-  rbac.checkPermission('offer_delete'),
-  adminController.deleteOfferAdmin
-);
 
 module.exports = router;

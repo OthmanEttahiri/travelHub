@@ -290,64 +290,6 @@ class AdminService {
     }
   }
 
-  async deleteCompany(companyId) {
-    try {
-      const company = await User.findOne({
-        where: {
-          id: companyId,
-          role: 'company_admin'
-        }
-      });
-
-      if (!company) {
-        throw new Error('Company not found');
-      }
-
-      const offers = await Offer.findAll({
-        where: { created_by: companyId }
-      });
-
-      for (const offer of offers) {
-        await Reservation.destroy({
-          where: { id_offer: offer.id }
-        });
-      }
-
-      await Offer.destroy({
-        where: { created_by: companyId }
-      });
-
-      await User.destroy({
-        where: { company_admin_id: companyId }
-      });
-
-      await company.destroy();
-      return true;
-    } catch (error) {
-      throw error;
-    }
-  }
-
-  async toggleCompanyStatus(companyId) {
-    try {      
-      const company = await User.findOne({
-        where: {
-          id: companyId,
-          role: 'company_admin'
-        }
-      });
-
-      if (!company) {
-        throw new Error('Company not found');
-      }
-
-      company.is_active = !company.is_active;
-      await company.save();
-      return company;
-    } catch (error) {
-      throw error;
-    }
-  }
 }
 
 module.exports = new AdminService();
